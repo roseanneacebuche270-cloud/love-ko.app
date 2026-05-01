@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff4b5c">
+
+<title>roseanne lang love ko.App ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    overflow: hidden;
+}
+
+/* glass card */
+.card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    color: white;
+    width: 80%;
+    max-width: 320px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* text */
+h2 {
+    margin-bottom: 20px;
+}
+
+/* button */
+button {
+    padding: 12px 25px;
+    border-radius: 50px;
+    border: none;
+    background: white;
+    color: #ff4b5c;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* hidden */
+.hidden {
+    display: none;
+}
+
+/* message */
+#msg {
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+/* hearts */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(100vh) scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- START SCREEN -->
+<div class="card" id="start">
+    <h2>love tignan mo </h2>
+    <p>may ginawa ako pang tanga</p>
+    <button onclick="openApp()">open mo baboy💌</button>
+</div>
+
+<!-- MAIN -->
+<div class="card hidden" id="main">
+    <h2 id="msg"></h2>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" src="music.mp3" loop></audio>
+
+<script>
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('service-worker.js');
+}
+
+function openApp() {
+    document.getElementById("start").classList.add("hidden");
+    document.getElementById("main").classList.remove("hidden");
+
+    document.getElementById("music").play();
+
+    typeText();
+    hearts();
+}
+
+// CUSTOM MESSAGE
+const text = "you are my favorite person ❤️\n\nthank you sa lahat ng moments natin 💖\nI iloveyousomuch kahit na maasim ka love na love padin kita sana di mona ako awayin lagi😘";
+let i = 0;
+
+function typeText() {
+    if (i < text.length) {
+        document.getElementById("msg").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeText, 40);
+    }
+}
+
+function hearts() {
+    setInterval(() => {
+        let h = document.createElement("div");
+        h.innerHTML = "💗";
+        h.classList.add("heart");
+        h.style.left = Math.random()*100+"vw";
+        h.style.fontSize = (15 + Math.random()*25) + "px";
+        document.body.appendChild(h);
+
+        setTimeout(()=>h.remove(),6000);
+    },300);
+}
+</script>
+
+</body>
+</html>
+{
+  "name": "Love App",
+  "short_name": "Love ❤️",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ff7eb3",
+  "theme_color": "#ff4b5c",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]self.addEventListener("install", event => {
+    event.waitUntil(
+      caches.open("love'ko.app").then(cache => {
+            return cache.addAll([
+                "index.html",
+                "music.mp3",
+                "manifest.json"
+            ]);
+        })
+    );
+});
+
+self.addEventListener("fetch", event => {
+    event.respondWith(
+        caches.match(event.request).then(response => {
+            return response || fetch(event.request);
+        })
+    );
+});l
+}
+      
